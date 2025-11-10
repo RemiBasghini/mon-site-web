@@ -1,0 +1,1377 @@
+:root {
+    --bg-color: #120f16;
+    --text-color: #d6cec1;
+    --accent-color: #8e4ec6;
+    --secondary-color: #1c1823;
+    --highlight-color: #c5a14e;
+    --font-main: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    line-height: 1.6;
+}
+
+.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+/* === Header global === */
+header.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-color);
+  border-bottom: 2px solid var(--accent-color);
+  padding: 0.8rem 2rem;
+  flex-wrap: wrap;
+}
+
+header.site-header .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--highlight-color);
+  margin-bottom: 0.5rem;
+}
+
+header.site-header nav {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+header.site-header nav a {
+  color: var(--text-color);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+header.site-header nav a:hover {
+  color: var(--highlight-color);
+}
+
+/* Responsive header (mobile) */
+@media (max-width: 600px) {
+  header.site-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  header.site-header .logo {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  header.site-header nav {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+/* === Footer global === */
+footer.site-footer {
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+  border-top: 2px solid var(--accent-color);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+footer.site-footer p {
+  margin: 0;
+}
+
+footer.site-footer nav {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+footer.site-footer nav a {
+  color: var(--text-color);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+footer.site-footer nav a:hover {
+  color: var(--highlight-color);
+}
+
+/* Responsive footer (mobile) */
+@media (max-width: 600px) {
+  footer.site-footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+
+  footer.site-footer nav {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}
+
+
+.site-header {
+    background: var(--bg-color);
+    border-bottom: 2px solid var(--accent-color); /* la fine ligne violette */
+    position: sticky; 
+    top: 0; 
+    z-index: 10;
+}
+.site-header .brand {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 20px;
+}
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  padding: 0 20px;
+}
+
+.nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    margin-left: 16px;
+    padding: 8px 10px;
+    border-radius: 8px;
+}
+.nav a:hover { background: var(--secondary-color); }
+.nav .cta {
+    background: var(--accent-color);
+    color: #fff;
+}
+.nav .cta:hover { filter: brightness(1.05); }
+
+.site-main { padding: 0; margin: 0; }
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px; /* hauteur contrôlée sans plein écran */
+  background: linear-gradient(180deg, rgba(142,78,198,0.08), rgba(28,24,35,0));
+  border-bottom: 1px solid #261f32;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 40px;
+  color: #fff;
+}
+
+.hero p {
+  margin: 14px 0 22px;
+  white-space: nowrap; /* empêche le retour à la ligne */
+  text-align: center;
+  font-size: 18px;
+  color: #d6cec1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 90vw; /* garde le texte dans la fenêtre */
+}
+
+
+.hero .btn {
+  margin-top: 8px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--highlight-color);
+    color: #1b1b1b;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+.btn:hover { filter: brightness(1.05); }
+
+.features { padding: 32px 0; }
+.grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+}
+.card {
+    grid-column: span 12;
+    background: var(--secondary-color);
+    border: 1px solid #2b223a;
+    border-radius: 14px;
+    padding: 18px;
+}
+.card h2 { margin: 0 0 8px; color: #fff; }
+
+@media (min-width: 700px) {
+    .card { grid-column: span 4; }
+}
+
+.site-footer {
+  border-top: 2px solid var(--accent-color);
+  background: #100d14;
+  padding: 14px 0;
+  font-size: 13px;
+  text-align: center;
+}
+
+.site-footer a {
+  color: var(--text-color);
+  text-decoration: none;
+  margin: 0 8px;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+
+.catalogue h1 {
+    color: #fff;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+/* === Grille principale pour les cartes === */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+
+.video-card {
+    background: var(--secondary-color);
+    border: 1px solid #2b223a;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.video-card .thumb {
+  width: 100%;
+  height: 200px; /* hauteur uniforme pour toutes les vignettes */
+  overflow: hidden;
+  background: #1a1622; /* fond neutre si l'image tarde à charger */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #2b223a;
+}
+
+.video-card .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* remplit sans déformer */
+  display: block;
+}
+
+.video-card .thumb img {
+  transition: transform 0.4s ease;
+}
+
+.video-card:hover .thumb img {
+  transform: scale(1.05);
+}
+
+
+
+.video-card .info {
+    padding: 14px 16px 18px;
+}
+
+.video-card h2 {
+    font-size: 20px;
+    margin: 0 0 6px;
+    color: #fff;
+}
+
+.video-card .meta {
+    font-size: 14px;
+    color: #b3a89b;
+    margin-bottom: 8px;
+}
+
+.video-card .price {
+    font-weight: bold;
+    color: var(--highlight-color);
+    margin: 8px 0 10px;
+}
+
+.video-card .btn {
+    background-color: var(--accent-color);
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+.video-card .btn:hover {
+    filter: brightness(1.1);
+}
+
+.video-detail h1 {
+    color: #fff;
+    font-size: 32px;
+    margin-bottom: 6px;
+}
+
+.video-detail .meta {
+    color: #b3a89b;
+    font-size: 15px;
+    margin-bottom: 16px;
+}
+
+.detail-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.poster img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.info {
+    background: var(--secondary-color);
+    border: 1px solid #2b223a;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.info p {
+    margin: 8px 0;
+}
+
+.player-area {
+    margin-top: 32px;
+}
+
+.locked {
+    background: rgba(142,78,198,0.1);
+    border: 1px solid var(--accent-color);
+    padding: 24px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.locked p {
+    margin-bottom: 16px;
+}
+
+.back-link {
+    color: var(--accent-color);
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 24px;
+}
+.back-link:hover {
+    text-decoration: underline;
+}
+
+@media (min-width: 800px) {
+    .detail-layout {
+        flex-direction: row;
+    }
+    .poster {
+        flex: 1 1 40%;
+    }
+    .info {
+        flex: 1 1 60%;
+    }
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+    margin-top: 20px;
+}
+
+.form input[type="text"],
+.form input[type="email"],
+.form input[type="password"],
+.form input[type="date"],
+.form input[type="file"] {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #2b223a;
+    background: var(--secondary-color);
+    color: var(--text-color);
+}
+
+.errors {
+    background: rgba(0,255,100,0.1);
+    border: 1px solid #44cc77;
+    padding: 10px;
+    border-radius: 8px;
+    color: #a0f5b5;
+}
+
+.success {
+    background: rgba(0,255,100,0.1);
+    border: 1px solid #44cc77;
+    padding: 10px;
+    border-radius: 8px;
+    color: #a0f5b5;
+}
+
+/* --- HEADER CONNECTE --- */
+
+.nav.logged-in {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav.logged-in .separator {
+  width: 1px;
+  height: 22px;
+  background: var(--accent-color); /* même couleur que la ligne du header */
+  opacity: 0.7; /* léger adoucissement pour ne pas dominer visuellement */
+  margin: 0 6px;
+}
+
+
+.nav.logged-in a {
+  color: var(--text-color);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.nav.logged-in a:hover {
+  background: var(--secondary-color);
+}
+
+.nav.logged-in a.cta {
+  background: var(--accent-color);
+  color: #fff;
+}
+
+/* --- FOOTER TOUJOURS EN BAS --- */
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* hauteur totale visible */
+}
+
+.site-main {
+  flex: 1; /* prend tout l’espace libre */
+}
+
+.site-footer {
+  border-top: 2px solid var(--accent-color);
+  background: #100d14;
+  padding: 14px 0;
+  font-size: 13px;
+  text-align: center;
+  margin-top: auto; /* pousse le footer en bas */
+}
+
+.footer-nav {
+  margin-top: 6px;
+}
+
+.footer-nav a {
+  color: var(--text-color);
+  text-decoration: none;
+  margin: 0 8px;
+  font-size: 13px;
+}
+
+.footer-nav a:hover {
+  text-decoration: underline;
+}
+
+.hero .subtitle {
+  margin: 2px 0; /* espace réduit entre les deux phrases */
+  font-size: 18px;
+  color: #d6cec1;
+  line-height: 1.3; /* resserre la hauteur de ligne */
+  text-align: center;
+}
+
+.hero .subtitle + .subtitle {
+  margin-top: 2px; /* espace encore plus fin entre les deux phrases */
+  opacity: 0.9;
+}
+
+.account-content {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+@media (min-width: 800px) {
+  .account-content {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .profile-info, .purchase-history {
+    flex: 1;
+  }
+}
+
+.purchase-history ul {
+  list-style: none;
+  padding: 0;
+}
+
+.purchase-history li {
+  background: var(--secondary-color);
+  border: 1px solid #2b223a;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  color: var(--text-color);
+}
+
+.purchase-history .date {
+  font-size: 13px;
+  color: #b3a89b;
+  margin-left: 6px;
+}
+
+/* --- Centrage du texte des cards sur la page d'accueil uniquement --- */
+body.home .video-card .info {
+  text-align: center;
+}
+
+/* Centrer le texte uniquement dans les cards de la page d'accueil */
+.features .card {
+  text-align: center;
+}
+
+.features .card h2 {
+  margin: 0 0 8px;
+}
+
+.features .card p {
+  margin: 0 auto;
+  max-width: 90%;
+  line-height: 1.4;
+}
+
+/* --- Centrage du titre et du texte du catalogue --- */
+.catalogue > .container > h1,
+.catalogue > .container > p {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.catalogue > .container > h1 {
+  margin-bottom: 8px;
+}
+
+.catalogue > .container > p {
+  max-width: 800px;
+  line-height: 1.4;
+  color: #d6cec1;
+  margin-bottom: 20px;
+}
+
+.video-detail {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.video-detail h1 {
+  margin-bottom: 20px;
+  font-size: 26px;
+}
+
+.video-player {
+  max-width: 800px;
+  margin: 0 auto 20px;
+}
+
+.video-description {
+  max-width: 800px;
+  margin: 0 auto;
+  color: #d6cec1;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.back-link a {
+  display: inline-block;
+  margin-top: 30px;
+  color: var(--highlight-color);
+  text-decoration: none;
+}
+
+.back-link a:hover {
+  text-decoration: underline;
+}
+
+.legal {
+  padding: 40px 0;
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+.legal h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.legal h2 {
+  margin-top: 30px;
+  color: var(--highlight-color);
+}
+
+.legal p, .legal ul {
+  max-width: 800px;
+  margin: 0 auto 10px;
+  text-align: justify;
+}
+
+.legal ul {
+  list-style: disc;
+  padding-left: 40px;
+}
+
+/* === Page Inscription (version uniforme) === */
+.register {
+  padding: 40px 0;
+  color: var(--text-color);
+}
+
+.register .container {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--secondary-color);
+  border: 1px solid #2b223a;
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.register h1 {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 24px;
+}
+
+.form-register {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-register label {
+  font-size: 14px;
+  color: #cfc6b8;
+}
+
+.form-register input[type="text"],
+.form-register input[type="email"],
+.form-register input[type="password"],
+.form-register input[type="date"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #3a2f49;
+  background: #16121e;
+  color: var(--text-color);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  font-size: 15px;
+}
+
+.form-register input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(142, 78, 198, 0.2);
+}
+
+.form-register .btn {
+  align-self: center;
+  margin-top: 10px;
+  width: 60%;
+  text-align: center;
+  padding: 12px 0;
+  border-radius: 8px;
+  border: 1px solid var(--accent-color);
+  background: var(--accent-color);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.form-register .btn:hover {
+  background: #a66ff0;
+  transform: translateY(-1px);
+}
+
+/* Messages */
+.register .success {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #14321d;
+  border: 1px solid #245c35;
+  color: #bfe3c9;
+}
+
+.register .error {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #3a1b1b;
+  border: 1px solid #6a2a2a;
+  color: #f2c6c6;
+}
+
+/* Responsive (alignement centré même en grand écran) */
+@media (min-width: 800px) {
+  .register .container {
+    padding: 40px 60px;
+  }
+  .form-register .btn {
+    width: 50%;
+  }
+}
+
+/* === Page Connexion (même style que Inscription) === */
+.login {
+  padding: 40px 0;
+  color: var(--text-color);
+}
+
+.login .container {
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--secondary-color);
+  border: 1px solid #2b223a;
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.login h1 {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 24px;
+}
+
+.form-login {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-login label {
+  font-size: 14px;
+  color: #cfc6b8;
+}
+
+.form-login input[type="email"],
+.form-login input[type="password"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #3a2f49;
+  background: #16121e;
+  color: var(--text-color);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  font-size: 15px;
+}
+
+.form-login input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(142, 78, 198, 0.2);
+}
+
+.form-login .btn {
+  align-self: center;
+  margin-top: 10px;
+  width: 60%;
+  text-align: center;
+  padding: 12px 0;
+  border-radius: 8px;
+  border: 1px solid var(--accent-color);
+  background: var(--accent-color);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.form-login .btn:hover {
+  background: #a66ff0;
+  transform: translateY(-1px);
+}
+
+.link-register {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.link-register a {
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+.link-register a:hover {
+  text-decoration: underline;
+}
+
+/* === Rideaux latéraux façon théâtre === */
+body {
+  position: relative;
+  background-color: var(--bg-color);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Rideau gauche */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  width: 140px; /* largeur du rideau */
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+      circle at center,
+      rgba(0, 0, 0, 0.25) 0%,
+      rgba(0, 0, 0, 0.6) 80%
+    ),
+    linear-gradient(
+      to right,
+      rgba(70, 30, 100, 0.6),
+      rgba(40, 15, 70, 0.8)
+    );
+  box-shadow: inset -10px 0 20px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(2px);
+}
+
+/* Rideau gauche */
+body::before {
+  left: 0;
+  transform: scaleX(1);
+}
+
+/* Rideau droit */
+body::after {
+  right: 0;
+  transform: scaleX(-1);
+  box-shadow: inset 10px 0 20px rgba(0, 0, 0, 0.6);
+}
+
+/* === Logo OneSeat (effet projecteur + lumière) === */
+.logo {
+  position: relative;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-color);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  z-index: 5;
+}
+
+/* Halo doré sur le O (projecteur) */
+.logo-o {
+  position: relative;
+  display: inline-block;
+  color: var(--highlight-color);
+}
+
+.logo-o::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(197, 161, 78, 0.3) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+  z-index: -1;
+}
+
+/* Effet de lumière animée sur "Seat" */
+.logo-light {
+  position: relative;
+  color: var(--accent-color);
+  overflow: hidden;
+}
+
+.logo-light::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(197, 161, 78, 0.2) 50%,
+    transparent 80%
+  );
+  animation: light-sweep 6s linear infinite;
+  z-index: 2;
+}
+
+@keyframes light-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* === Hero / Accueil === */
+.hero {
+  text-align: center;
+  padding: 100px 20px 80px;
+  color: var(--text-color);
+}
+
+.hero-logo {
+  font-size: 54px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.hero-o {
+  color: var(--highlight-color); /* doré */
+  position: relative;
+}
+
+.hero-o::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(197, 161, 78, 0.25) 0%, transparent 70%);
+  z-index: -1;
+}
+
+.hero-seat {
+  color: var(--accent-color); /* violet améthyste */
+}
+
+/* Sous-titres */
+.hero-subtitle {
+  font-size: 20px;
+  color: var(--highlight-color);
+  margin-bottom: 6px;
+}
+
+.hero-subtext {
+  font-size: 18px;
+  color: var(--accent-color);
+  margin-bottom: 40px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-logo {
+    font-size: 40px;
+  }
+  .hero-subtitle,
+  .hero-subtext {
+    font-size: 16px;
+  }
+}
+
+/* === Centrage des messages de retour === */
+.success,
+.error,
+.warning {
+  text-align: center;
+}
+
+/* === Barre de recherche du catalogue === */
+.search-bar {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.search-bar input {
+  width: 60%;
+  max-width: 400px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #3a2f49;
+  background: #16121e;
+  color: var(--text-color);
+  outline: none;
+  font-size: 15px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-bar input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(142, 78, 198, 0.2);
+}
+
+/* === Effet de fondu sur les cartes du catalogue === */
+.video-card {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  visibility: visible;
+}
+
+.video-card.hidden {
+  opacity: 0;
+  transform: scale(0.98);
+  visibility: hidden;
+}
+
+/* === Effet "lumière de scène" au survol des cartes === */
+.video-card {
+  background: var(--secondary-color);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: 
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    opacity 0.4s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 25px rgba(197, 161, 78, 0.25),
+              0 0 12px rgba(142, 78, 198, 0.25);
+  opacity: 1;
+}
+
+/* === Uniformisation complète des cartes === */
+.video-card {
+  background: var(--secondary-color);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.4s ease;
+}
+
+.video-card .thumb img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.video-card .info {
+  padding: 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.video-card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-color);
+}
+
+.video-card p {
+  color: var(--text-color);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  margin-bottom: 1rem;
+}
+
+.video-card .btn {
+  align-self: flex-start;
+  background-color: var(--accent-color);
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.video-card .btn:hover {
+  background-color: var(--highlight-color);
+}
+
+/* === MENU HAMBURGER MOBILE === */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--highlight-color);
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .main-nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background-color: var(--secondary-color);
+    border-top: 1px solid var(--accent-color);
+    margin-top: 0.5rem;
+    text-align: center;
+    padding: 0.5rem 0;
+  }
+
+  .main-nav a {
+    display: block;
+    padding: 0.6rem;
+  }
+
+  .main-nav.open {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* === Layout du header (desktop) === */
+header.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--highlight-color);
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* Desktop: nav visible en ligne */
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+/* === Mobile (<= 768px) : nav dans le hamburger === */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+    margin-left: auto; /* pousse le bouton à droite */
+  }
+
+  /* Masquer la nav par défaut sur mobile (priorité élevée) */
+  header.site-header .main-nav {
+    display: none !important;
+    flex-direction: column;
+    width: 100%;
+    background-color: var(--secondary-color);
+    border-top: 1px solid var(--accent-color);
+    text-align: center;
+    padding: 0.5rem 0;
+    margin-top: 0.5rem;
+    gap: 0.4rem;
+  }
+
+  /* Affichage quand on ouvre le menu */
+  header.site-header .main-nav.open {
+    display: flex !important;
+    animation: fadeIn 0.25s ease;
+  }
+
+  header.site-header .main-nav a {
+    display: block;
+    padding: 0.6rem 0.8rem;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* === Correction du fond sur mobile uniquement === */
+@media (max-width: 768px) {
+  html, body {
+    background-color: var(--bg-color);
+    background-image: none; /* on retire les dégradés / effets trop centrés */
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* empêche les débordements */
+  }
+
+  .page-wrapper,
+  .site-main,
+  .container {
+    width: 100%;
+    max-width: 100%;
+    background-color: var(--bg-color);
+    box-sizing: border-box;
+  }
+}
+
+/* === Ajustement des filtres visuels sur mobile === */
+@media (max-width: 768px) {
+  body::before {
+    background: linear-gradient(to right,
+      rgba(0, 0, 0, 0.3) 0%,
+      transparent 25%,
+      transparent 75%,
+      rgba(0, 0, 0, 0.3) 100%
+    ) !important;
+    opacity: 0.4 !important; /* on garde juste une légère ombre douce */
+  }
+}
+
+/* === Équilibrage précis des rideaux gauche/droite sur mobile === */
+@media (max-width: 768px) {
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+
+    /* Rideaux équilibrés et symétriques */
+    background: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.22) 0%,
+      transparent 12%,
+      transparent 88%,
+      rgba(0, 0, 0, 0.18) 100%
+    ) !important;
+
+    opacity: 0.4 !important;
+  }
+}
+
+/* === Version mobile : suppression des rideaux verticaux === */
+@media (max-width: 768px) {
+  body::before {
+    background: none !important;
+    content: none !important;
+  }
+}
+
+/* === Suppression complète des filtres verticaux sur mobile === */
+@media (max-width: 768px) {
+  body::before,
+  body::after,
+  .page-wrapper::before,
+  .page-wrapper::after,
+  .site-main::before,
+  .site-main::after {
+    content: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+  }
+
+  /* Force un fond uniforme sur tout l'écran mobile */
+  html, body, .page-wrapper, .site-main {
+    background: var(--bg-color) !important;
+    background-image: none !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-attachment: scroll !important;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+  }
+}
+
+/* === Footer (version desktop) === */
+footer.site-footer {
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+  border-top: 2px solid var(--accent-color);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: center;   /* <-- centrer horizontalement */
+  align-items: center;
+  flex-direction: column;    /* empiler le texte + nav */
+  text-align: center;
+}
+
+/* Les liens */
+footer.site-footer nav {
+  display: flex;
+  justify-content: center;   /* <-- centrer les liens */
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+/* Les liens au survol */
+footer.site-footer nav a {
+  color: var(--text-color);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+footer.site-footer nav a:hover {
+  color: var(--highlight-color);
+}
+
+/* === Footer mobile (inchangé) === */
+@media (max-width: 768px) {
+  footer.site-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  footer.site-footer nav {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}

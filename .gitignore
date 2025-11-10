@@ -3,4 +3,4 @@
 /public/assets/img/uploads/
 /storage/
 /.env
-.DS_Store
+.DS_Storeapp/inc/stripe.php
